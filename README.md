@@ -1,2 +1,6 @@
 # sports-reference-engineering-prompt
 Application to the engineering internship.
+My approach was pretty straightforward - I needed to take the nested JSON structure and turn it into a readable table format. The main challenge was making sure everything lined up properly and handling the logic for when a team would face itself.
+First, I load the JSON file which gives me a nested dictionary. The structure is basically data[team][opponent] which returns the wins and losses for that matchup. I chose to stick with this dictionary structure because it makes lookups really fast - I can grab any team's record against any opponent in constant time without having to search through anything.
+Once I have the data loaded, I grab all the team names and sort them alphabetically. This is important because it determines both the row and column order in the final table. Without sorting, the teams would appear in whatever random order Python decides, which would look messy.
+For building the actual table, I used a nested loop approach. The outer loop goes through each team, and the inner loop goes through all opponents. When the team and opponent are the same, I just put a dash since teams don't play themselves. Otherwise, I pull the win-loss record from the dictionary and format it as "W-L".
